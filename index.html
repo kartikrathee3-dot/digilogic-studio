@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiLogic Studio | Digital Logic Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <div>
+                <h2>DigiLogic</h2>
+                <span>STUDIO v1.0</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-page="dashboard">⌂ Dashboard</button>
+            <button class="nav-item" data-page="converter">⇄ Number Converter</button>
+            <button class="nav-item" data-page="gates">◇ Logic Gates</button>
+            <button class="nav-item" data-page="combinational">▦ Combinational Logic</button>
+            <button class="nav-item" data-page="sequential">◷ Sequential Logic</button>
+            <button class="nav-item" data-page="fsm">◎ FSM Simulator</button>
+            <button class="nav-item" data-page="hardware">⌘ Hardware Interface</button>
+            <button class="nav-item" data-page="optimization">⚡ Optimization</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            System Ready
+            <p>DigiLogic Studio © 2026</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p>Digital Logic Design & Simulation Platform</p>
+            </div>
+            <div class="top-status">
+                <span class="status-dot"></span>
+                Simulation Engine Online
+            </div>
+        </header>
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome">
+                <div>
+                    <span class="eyebrow">ENGINEERING WORKSPACE</span>
+                    <h2>Welcome to DigiLogic Studio</h2>
+                    <p>Design, simulate and optimize digital systems in one platform.</p>
+                </div>
+                <div class="welcome-symbol">01</div>
+            </div>
+
+            <h3 class="section-title">Platform Overview</h3>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>MODULES</span>
+                    <h2>08</h2>
+                    <p>Integrated modules</p>
+                </div>
+                <div class="stat-card">
+                    <span>LOGIC GATES</span>
+                    <h2>07</h2>
+                    <p>Basic gate operations</p>
+                </div>
+                <div class="stat-card">
+                    <span>SIMULATION</span>
+                    <h2>LIVE</h2>
+                    <p>Interactive workspace</p>
+                </div>
+                <div class="stat-card">
+                    <span>VERSION</span>
+                    <h2>1.0</h2>
+                    <p>Project release</p>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <h3 class="section-title">Digital Design Modules</h3>
+                <span>SELECT A MODULE TO BEGIN</span>
+            </div>
+
+            <div class="modules-grid">
+
+                <article class="module-card" data-open="converter">
+                    <div class="module-icon">⇄</div>
+                    <h3>Number Converter</h3>
+                    <p>Convert binary, decimal, octal and hexadecimal numbers.</p>
+                    <span>Open Module →</span>
+                </article>
+
+                <article class="module-card" data-open="gates">
+                    <div class="module-icon">◇</div>
+                    <h3>Logic Gates</h3>
+                    <p>Explore AND, OR, NOT, NAND, NOR, XOR and XNOR gates.</p>
+                    <span>Open Module →</span>
+                </article>
+
+                <article class="module-card" data-open="combinational">
+                    <div class="module-icon">▦</div>
+                    <h3>Combinational Logic</h3>
+                    <p>Explore adders, Boolean expressions and truth tables.</p>
+                    <span>Open Module →</span>
+                </article>
+
+                <article class="module-card" data-open="sequential">
+                    <div class="module-icon">◷</div>
+                    <h3>Sequential Logic</h3>
+                    <p>Study flip-flops, counters and memory elements.</p>
+                    <span>Open Module →</span>
+                </article>
+
+                <article class="module-card" data-open="fsm">
+                    <div class="module-icon">◎</div>
+                    <h3>FSM Simulator</h3>
+                    <p>Understand states and transitions through simulations.</p>
+                    <span>Open Module →</span>
+                </article>
+
+                <article class="module-card" data-open="hardware">
+                    <div class="module-icon">⌘</div>
+                    <h3>Hardware Interface</h3>
+                    <p>Explore Arduino and physical digital input-output.</p>
+                    <span>Open Module →</span>
+                </article>
+
+                <article class="module-card" data-open="optimization">
+                    <div class="module-icon">⚡</div>
+                    <h3>Logic Optimization</h3>
+                    <p>Simplify Boolean expressions and reduce logic complexity.</p>
+                    <span>Open Module →</span>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- OTHER MODULE PAGES -->
+        
+<!-- NUMBER SYSTEM CONVERTER -->
+<section class="page" id="converter">
+    <div class="workspace">
+        <h2>Number System Converter</h2>
+        <p>Convert values between Binary, Decimal, Octal and Hexadecimal.</p>
+
+        <div class="simulator-panel">
+            <div class="form-group">
+                <label>Input Number</label>
+                <input type="text" id="number-input" placeholder="Enter a number e.g. 1010">
+            </div>
+
+            <div class="form-group">
+                <label>From Base</label>
+                <select id="from-base">
+                    <option value="2">Binary (Base 2)</option>
+                    <option value="8">Octal (Base 8)</option>
+                    <option value="10" selected>Decimal (Base 10)</option>
+                    <option value="16">Hexadecimal (Base 16)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Convert To</label>
+                <select id="to-base">
+                    <option value="2">Binary (Base 2)</option>
+                    <option value="8">Octal (Base 8)</option>
+                    <option value="10">Decimal (Base 10)</option>
+                    <option value="16">Hexadecimal (Base 16)</option>
+                </select>
+            </div>
+
+            <button class="primary-btn" id="convert-btn">
+                Convert Number →
+            </button>
+
+            <div class="result-box">
+                <span>CONVERSION RESULT</span>
+                <h2 id="conversion-result">---</h2>
+                <p id="conversion-details">Enter a number to begin.</p>
+            </div>
+
+            <p class="error-message" id="conversion-error"></p>
+        </div>
+
+        <div class="info-panel">
+            <h3>Number System Reference</h3>
+            <p>Binary: 0–1 | Octal: 0–7</p>
+            <p>Decimal: 0–9 | Hexadecimal: 0–9 and A–F</p>
+        </div>
+    </div>
+</section>
+
+<!-- LOGIC GATE SIMULATOR -->
+<section class="page" id="gates">
+    <div class="workspace">
+        <h2>Logic Gate Simulator</h2>
+        <p>Change digital inputs and observe the actual gate output.</p>
+
+        <div class="simulator-panel">
+
+            <div class="form-group">
+                <label>Select Logic Gate</label>
+                <select id="gate-select">
+                    <option value="AND">AND Gate</option>
+                    <option value="OR">OR Gate</option>
+                    <option value="NOT">NOT Gate</option>
+                    <option value="NAND">NAND Gate</option>
+                    <option value="NOR">NOR Gate</option>
+                    <option value="XOR">XOR Gate</option>
+                    <option value="XNOR">XNOR Gate</option>
+                </select>
+            </div>
+
+            <div class="input-controls">
+                <div class="input-card">
+                    <span>INPUT A</span>
+                    <button class="logic-toggle" id="input-a">0</button>
+                </div>
+
+                <div class="input-card" id="input-b-card">
+                    <span>INPUT B</span>
+                    <button class="logic-toggle" id="input-b">0</button>
+                </div>
+            </div>
+
+            <div class="gate-visual">
+                <div class="gate-label">SELECTED GATE</div>
+                <div class="gate-symbol" id="gate-symbol">AND</div>
+                <div class="gate-label">OUTPUT</div>
+                <div class="output-indicator" id="gate-output">0</div>
+                <p id="gate-explanation">0 AND 0 = 0</p>
+            </div>
+
+            <h3 class="table-heading">Truth Table</h3>
+
+            <div class="table-wrapper">
+                <table class="truth-table">
+                    <thead id="truth-head"></thead>
+                    <tbody id="truth-body"></tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+        <section class="page" id="gates">
+            <div class="workspace">
+                <h2>Logic Gate Simulator</h2>
+                <p>Explore digital gates and their truth tables.</p>
+                <div id="gates-content"></div>
+            </div>
+        </section>
+
+        
+<!-- COMBINATIONAL LOGIC MODULE -->
+<section class="page" id="combinational">
+    <div class="workspace">
+
+        <h2>Combinational Logic Designer</h2>
+        <p>Design, simulate and evaluate combinational digital circuits.</p>
+
+        <!-- CIRCUIT SELECTOR -->
+        <div class="form-group">
+            <label>Select Circuit</label>
+            <select id="adder-type">
+                <option value="half">Half Adder</option>
+                <option value="full">Full Adder</option>
+            </select>
+        </div>
+
+        <!-- INPUT CONTROLS -->
+        <div class="adder-inputs">
+            <div class="input-card">
+                <span>INPUT A</span>
+                <button class="logic-toggle" id="adder-a">0</button>
+            </div>
+
+            <div class="input-card">
+                <span>INPUT B</span>
+                <button class="logic-toggle" id="adder-b">0</button>
+            </div>
+
+            <div class="input-card" id="carry-input-card">
+                <span>CARRY IN</span>
+                <button class="logic-toggle" id="adder-cin">0</button>
+            </div>
+        </div>
+
+        <!-- OUTPUTS -->
+        <div class="adder-results">
+            <div class="adder-result-card">
+                <span>SUM (S)</span>
+                <h2 id="adder-sum">0</h2>
+            </div>
+
+            <div class="adder-result-card">
+                <span>CARRY OUT (Cout)</span>
+                <h2 id="adder-carry">0</h2>
+            </div>
+        </div>
+
+        <!-- FORMULAS -->
+        <div class="formula-panel">
+            <h3>Boolean Expressions</h3>
+            <p id="sum-formula">Sum = A XOR B</p>
+            <p id="carry-formula">Carry = A AND B</p>
+        </div>
+
+        <!-- CIRCUIT EXPLANATION -->
+        <div class="formula-panel">
+            <h3>Circuit Analysis</h3>
+            <p id="adder-explanation">Waiting for inputs...</p>
+        </div>
+
+        <!-- TRUTH TABLE -->
+        <h3 class="table-heading">Automatic Truth Table</h3>
+
+        <div class="table-wrapper">
+            <table class="truth-table">
+                <thead id="adder-table-head"></thead>
+                <tbody id="adder-table-body"></tbody>
+            </table>
+        </div>
+
+        <hr class="module-divider">
+
+        <!-- BOOLEAN TRUTH TABLE GENERATOR -->
+        <h2>Boolean Truth Table Generator</h2>
+        <p>Select a Boolean expression to generate its complete truth table.</p>
+
+        <div class="form-group">
+            <label>Select Boolean Expression</label>
+            <select id="boolean-function">
+                <option value="AND">Y = A AND B</option>
+                <option value="OR">Y = A OR B</option>
+                <option value="XOR">Y = A XOR B</option>
+                <option value="NAND">Y = NOT (A AND B)</option>
+                <option value="NOR">Y = NOT (A OR B)</option>
+                <option value="XNOR">Y = A XNOR B</option>
+                <option value="MAJORITY">Y = AB + AC + BC</option>
+                <option value="THREE_AND">Y = A AND B AND C</option>
+            </select>
+        </div>
+
+        <button class="primary-btn" id="generate-boolean-table">
+            Generate Truth Table
+        </button>
+
+        <div class="table-wrapper">
+            <table class="truth-table">
+                <thead id="boolean-table-head"></thead>
+                <tbody id="boolean-table-body"></tbody>
+            </table>
+        </div>
+
+        <div class="result-box">
+            <span>BOOLEAN FUNCTION</span>
+            <h2 id="boolean-result">---</h2>
+            <p id="boolean-description">Select an expression to begin.</p>
+        </div>
+
+    </div>
+</section>
+
+
+        <section class="page" id="sequential">
+    <div class="page-header">
+        <h1>Sequential Logic Simulator</h1>
+        <p>Explore flip-flops, clock pulses, memory states and binary counting.</p>
+    </div>
+
+    <div class="simulator-panel">
+        <h2>Flip-Flop Simulator</h2>
+
+        <div class="form-group">
+            <label for="flipFlopType">Select Flip-Flop</label>
+            <select id="flipFlopType" onchange="changeFlipFlop()">
+                <option value="SR">SR Flip-Flop</option>
+                <option value="JK">JK Flip-Flop</option>
+                <option value="D">D Flip-Flop</option>
+            </select>
+        </div>
+
+        <div class="flipflop-inputs">
+            <div class="input-card">
+                <label id="inputALabel">Input S</label>
+                <button class="logic-toggle" id="inputAButton"
+                    onclick="toggleFFInput('A')">0</button>
+            </div>
+
+            <div class="input-card" id="inputBCard">
+                <label id="inputBLabel">Input R</label>
+                <button class="logic-toggle" id="inputBButton"
+                    onclick="toggleFFInput('B')">0</button>
+            </div>
+        </div>
+
+        <div class="clock-panel">
+            <div>
+                <h3>Clock Signal</h3>
+                <p>Apply a rising edge to update the flip-flop.</p>
+            </div>
+            <div class="clock-indicator" id="clockIndicator">LOW</div>
+        </div>
+
+        <div class="simulator-actions">
+            <button class="primary-btn" onclick="pulseClock()">
+                Pulse Clock ↑
+            </button>
+            <button class="secondary-btn" onclick="resetFlipFlop()">
+                Reset State
+            </button>
+        </div>
+
+        <div class="state-display">
+            <div class="state-card">
+                <span>Current State Q</span>
+                <strong id="currentQ">0</strong>
+            </div>
+            <div class="state-card">
+                <span>Complement Q̅</span>
+                <strong id="currentQBar">1</strong>
+            </div>
+        </div>
+
+        <div class="formula-panel">
+            <h3>Operation / Explanation</h3>
+            <p id="ffExplanation">
+                SR Flip-Flop: S=0, R=0 means Hold.
+            </p>
+            <p id="ffEquation">Next State: Q(next) = Q</p>
+        </div>
+
+        <h3 class="section-subtitle">Flip-Flop Truth Table</h3>
+        <div class="table-container">
+            <table class="truth-table">
+                <thead id="ffTableHead"></thead>
+                <tbody id="ffTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="simulator-panel counter-panel">
+        <h2>4-bit Binary Counter</h2>
+        <p>Each clock pulse increases the counter by one.</p>
+
+        <div class="counter-display">
+            <div class="counter-bit" id="counterBit3">0</div>
+            <div class="counter-bit" id="counterBit2">0</div>
+            <div class="counter-bit" id="counterBit1">0</div>
+            <div class="counter-bit" id="counterBit0">0</div>
+        </div>
+
+        <div class="counter-info">
+            <div>
+                <span>Decimal Value</span>
+                <strong id="counterDecimal">0</strong>
+            </div>
+            <div>
+                <span>Binary Value</span>
+                <strong id="counterBinary">0000</strong>
+            </div>
+            <div>
+                <span>Clock Pulses</span>
+                <strong id="counterPulses">0</strong>
+            </div>
+        </div>
+
+        <div class="simulator-actions">
+            <button class="primary-btn" onclick="counterPulse()">
+                Next Clock Pulse
+            </button>
+            <button class="secondary-btn" onclick="startAutoClock()" id="autoClockButton">
+                Start Auto Clock
+            </button>
+            <button class="secondary-btn" onclick="resetCounter()">
+                Reset Counter
+            </button>
+        </div>
+
+        <div class="formula-panel">
+            <h3>Counter Logic</h3>
+            <p>Count = (Previous Count + 1) MOD 16</p>
+            <p>Range: 0 to 15 (0000 to 1111)</p>
+        </div>
+
+        <h3 class="section-subtitle">Counter Sequence</h3>
+        <div id="counterSequence" class="counter-sequence">
+            0000
+        </div>
+    </div>
+</section>
+
+        <section class="page" id="fsm">
+    <div class="page-header">
+        <h1>Finite State Machine Simulator</h1>
+        <p>Understand state transitions, Moore and Mealy machines, and sequence detection.</p>
+    </div>
+
+    <div class="simulator-panel">
+        <h2>101 Sequence Detector</h2>
+        <p>Enter binary inputs one by one. The FSM will detect the sequence 101.</p>
+
+        <div class="form-group">
+            <label for="fsmType">Select FSM Model</label>
+            <select id="fsmType" onchange="changeFSMType()">
+                <option value="Moore">Moore Machine</option>
+                <option value="Mealy">Mealy Machine</option>
+            </select>
+        </div>
+
+        <div class="fsm-status">
+            <div>
+                <span>Current State</span>
+                <strong id="fsmCurrentState">S0</strong>
+            </div>
+            <div>
+                <span>Output</span>
+                <strong id="fsmOutput">0</strong>
+            </div>
+            <div>
+                <span>Detected</span>
+                <strong id="fsmDetected">No</strong>
+            </div>
+        </div>
+
+        <h3 class="section-subtitle">Input Controls</h3>
+        <div class="simulator-actions">
+            <button class="primary-btn" onclick="sendFSMInput(0)">Input 0</button>
+            <button class="primary-btn" onclick="sendFSMInput(1)">Input 1</button>
+            <button class="secondary-btn" onclick="resetFSM()">Reset FSM</button>
+        </div>
+
+        <div class="formula-panel">
+            <h3>Last Transition</h3>
+            <p id="fsmTransitionInfo">Start state: S0</p>
+            <p id="fsmExplanation">Waiting for binary input.</p>
+        </div>
+
+        <h3 class="section-subtitle">State Diagram</h3>
+        <div class="fsm-diagram" id="fsmDiagram">
+            <div class="fsm-node active" id="fsmNode0">
+                <strong>S0</strong>
+                <span>Start</span>
+            </div>
+            <div class="fsm-arrow">↔</div>
+            <div class="fsm-node" id="fsmNode1">
+                <strong>S1</strong>
+                <span>Seen 1</span>
+            </div>
+            <div class="fsm-arrow">↔</div>
+            <div class="fsm-node" id="fsmNode2">
+                <strong>S2</strong>
+                <span>Seen 10</span>
+            </div>
+            <div class="fsm-arrow">↔</div>
+            <div class="fsm-node" id="fsmNode3">
+                <strong>S3</strong>
+                <span>Detected 101</span>
+            </div>
+        </div>
+
+        <p class="fsm-note">
+            Diagram shows the states. Use the transition table below for exact
+            input-dependent transitions.
+        </p>
+
+        <h3 class="section-subtitle">State Transition Table</h3>
+        <div class="table-container">
+            <table class="truth-table">
+                <thead id="fsmTableHead"></thead>
+                <tbody id="fsmTableBody"></tbody>
+            </table>
+        </div>
+
+        <h3 class="section-subtitle">Input History</h3>
+        <div class="counter-sequence" id="fsmInputHistory">No inputs entered</div>
+    </div>
+</section>
+
+        <section class="page" id="hardware">
+    <div class="page-header">
+        <h1>Hardware Interface</h1>
+        <p>Explore Arduino digital inputs, outputs and hardware interfacing.</p>
+    </div>
+
+    <div class="simulator-panel">
+        <div class="hardware-heading">
+            <div>
+                <h2>Arduino Control Panel</h2>
+                <p>Software demonstration mode</p>
+            </div>
+            <span class="hardware-status" id="hardwareStatus">DEMO MODE</span>
+        </div>
+
+        <div class="formula-panel">
+            <h3>Connection Status</h3>
+            <p id="hardwareConnectionInfo">
+                No physical Arduino connection is active. Controls below simulate hardware behaviour.
+            </p>
+        </div>
+
+        <h3 class="section-subtitle">Digital Outputs — LED Control</h3>
+
+        <div class="led-grid">
+            <div class="led-card">
+                <div class="led-bulb red-led" id="redLed"></div>
+                <h3>Red LED</h3>
+                <p>Arduino Pin 8</p>
+                <button class="primary-btn" onclick="setHardwareLED('red')"
+                    id="redLedButton">Turn ON</button>
+                <span id="redLedStatus">OFF</span>
+            </div>
+
+            <div class="led-card">
+                <div class="led-bulb yellow-led" id="yellowLed"></div>
+                <h3>Yellow LED</h3>
+                <p>Arduino Pin 9</p>
+                <button class="primary-btn" onclick="setHardwareLED('yellow')"
+                    id="yellowLedButton">Turn ON</button>
+                <span id="yellowLedStatus">OFF</span>
+            </div>
+
+            <div class="led-card">
+                <div class="led-bulb green-led" id="greenLed"></div>
+                <h3>Green LED</h3>
+                <p>Arduino Pin 10</p>
+                <button class="primary-btn" onclick="setHardwareLED('green')"
+                    id="greenLedButton">Turn ON</button>
+                <span id="greenLedStatus">OFF</span>
+            </div>
+        </div>
+
+        <h3 class="section-subtitle">Digital Inputs — Switch Monitoring</h3>
+
+        <div class="hardware-input-grid">
+            <div class="input-card">
+                <h3>Switch 1</h3>
+                <p>Arduino Pin 2</p>
+                <button class="logic-toggle" id="switch1Button"
+                    onclick="toggleHardwareInput(1)">0</button>
+                <p id="switch1Status">LOW</p>
+            </div>
+
+            <div class="input-card">
+                <h3>Switch 2</h3>
+                <p>Arduino Pin 3</p>
+                <button class="logic-toggle" id="switch2Button"
+                    onclick="toggleHardwareInput(2)">0</button>
+                <p id="switch2Status">LOW</p>
+            </div>
+        </div>
+
+        <div class="formula-panel">
+            <h3>Hardware Event Log</h3>
+            <div id="hardwareLog" class="hardware-log">
+                System initialized in demo mode.
+            </div>
+            <button class="secondary-btn" onclick="clearHardwareLog()">
+                Clear Log
+            </button>
+        </div>
+    </div>
+
+    <div class="simulator-panel">
+        <h2>Arduino Pin Configuration</h2>
+        <div class="table-container">
+            <table class="truth-table">
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Arduino Pin</th>
+                        <th>Direction</th>
+                        <th>Function</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Red LED</td><td>D8</td><td>Output</td><td>LED control</td></tr>
+                    <tr><td>Yellow LED</td><td>D9</td><td>Output</td><td>LED control</td></tr>
+                    <tr><td>Green LED</td><td>D10</td><td>Output</td><td>LED control</td></tr>
+                    <tr><td>Switch 1</td><td>D2</td><td>Input</td><td>Digital signal</td></tr>
+                    <tr><td>Switch 2</td><td>D3</td><td>Input</td><td>Digital signal</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="simulator-panel">
+        <h2>Arduino Code Generator</h2>
+        <p>Generate an Arduino sketch for the pin configuration above.</p>
+
+        <button class="primary-btn" onclick="generateArduinoCode()">
+            Generate Arduino Code
+        </button>
+
+        <div class="form-group code-generator-group">
+            <label for="arduinoCode">Generated Arduino Sketch</label>
+            <textarea id="arduinoCode" rows="20" readonly
+                placeholder="Click Generate Arduino Code to create the sketch."></textarea>
+        </div>
+
+        <button class="secondary-btn" onclick="copyArduinoCode()">
+            Copy Arduino Code
+        </button>
+    </div>
+
+    <div class="simulator-panel">
+        <h2>Hardware Connection Guide</h2>
+        <ol class="hardware-guide">
+            <li>Place the Arduino board on a stable surface and disconnect USB power before wiring.</li>
+            <li>Connect each LED's anode (long leg) to its assigned digital pin through a 220–330 Ω resistor.</li>
+            <li>Connect each LED's cathode (short leg) to GND.</li>
+            <li>Connect a push button between D2 and GND for Switch 1.</li>
+            <li>Connect another push button between D3 and GND for Switch 2.</li>
+            <li>Reconnect the Arduino using its USB cable and upload the generated sketch.</li>
+        </ol>
+
+        <p class="fsm-note">
+            Use a compatible Arduino board and its correct pin voltage. Never connect
+            an LED directly to a pin without a current-limiting resistor. Do not use
+            mains electricity for this project.
+        </p>
+    </div>
+</section>
+
+        <section class="page" id="optimization">
+
+    <div class="page-header">
+        <h1>Logic Optimization Studio</h1>
+        <p>Simplify Boolean functions and compare digital circuit complexity.</p>
+    </div>
+
+    <div class="simulator-panel">
+        <h2>Boolean Function Minimizer</h2>
+
+        <p>
+            Enter the minterms where the Boolean function output is 1.
+            Supported variables: A, B, C and D.
+        </p>
+
+        <div class="form-group">
+            <label for="variableCount">Number of Variables</label>
+            <select id="variableCount" onchange="updateMintermLimit()">
+                <option value="2">2 Variables (A, B)</option>
+                <option value="3" selected>3 Variables (A, B, C)</option>
+                <option value="4">4 Variables (A, B, C, D)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="mintermInput">Minterms</label>
+            <input
+                type="text"
+                id="mintermInput"
+                placeholder="Example: 1, 3, 5, 7"
+            />
+            <small id="mintermHelp">
+                Enter comma-separated minterms from 0 to 7.
+            </small>
+        </div>
+
+        <div class="form-group">
+            <label for="dontCareInput">Don't-care terms (optional)</label>
+            <input
+                type="text"
+                id="dontCareInput"
+                placeholder="Example: 2, 6"
+            />
+        </div>
+
+        <button class="primary-btn" onclick="optimizeBooleanFunction()">
+            Optimize Boolean Function
+        </button>
+
+        <div id="optimizationError" class="optimization-error"></div>
+
+        <div class="optimization-results" id="optimizationResults" style="display:none;">
+
+            <h3 class="section-subtitle">Optimization Result</h3>
+
+            <div class="optimization-result-card">
+                <span>Original Function</span>
+                <strong id="originalExpression"></strong>
+            </div>
+
+            <div class="optimization-result-card optimized">
+                <span>Simplified SOP Expression</span>
+                <strong id="simplifiedExpression"></strong>
+            </div>
+
+            <div class="optimization-result-card">
+                <span>Optimized POS Expression</span>
+                <strong id="posExpression"></strong>
+            </div>
+
+            <div class="optimization-result-card">
+                <span>Optimization Method</span>
+                <strong>Boolean minimization</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="simulator-panel">
+        <h2>Circuit Complexity Comparison</h2>
+
+        <div class="optimization-comparison">
+            <div class="comparison-card">
+                <span>Original Gate Estimate</span>
+                <strong id="originalGateCount">—</strong>
+            </div>
+
+            <div class="comparison-card">
+                <span>Optimized Gate Estimate</span>
+                <strong id="optimizedGateCount">—</strong>
+            </div>
+
+            <div class="comparison-card">
+                <span>Estimated Reduction</span>
+                <strong id="gateReduction">—</strong>
+            </div>
+        </div>
+
+        <p class="fsm-note">
+            Gate counts are estimates based on a simple AND/OR/NOT implementation.
+            Actual hardware counts depend on the selected IC family and technology.
+        </p>
+
+        <h3 class="section-subtitle">Optimization Report</h3>
+        <div id="optimizationReport" class="optimization-report">
+            Optimize a Boolean function to generate your report.
+        </div>
+    </div>
+
+    <div class="simulator-panel">
+        <h2>Truth Table Verification</h2>
+
+        <p>Verify that the original and simplified functions produce identical outputs.</p>
+
+        <div class="table-container">
+            <table class="truth-table">
+                <thead id="optimizationTableHead"></thead>
+                <tbody id="optimizationTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+        <footer>
+            DigiLogic Studio | Digital Logic Design Platform
+            <span>Built for Engineering Education</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
